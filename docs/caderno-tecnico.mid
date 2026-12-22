@@ -1,189 +1,557 @@
 # Caderno Técnico — AI Business Analyst
 
 **Versão:** 0.3  
-**Etapa atual:** 03 — Fundamentos de dados e TypeScript  
-**Status:** Fundamentos estudados e primeiros exercícios práticos executados; aprofundamento e aplicação no dashboard pendentes.
+**Projeto:** AI Business Analyst  
+**Objetivo:** Desenvolvimento de uma aplicação de análise de negócios com integração futura de inteligência artificial.  
+**Abordagem:** Aprendizagem prática, desenvolvimento incremental e documentação técnica.
 
-## 1. Objetivo
+---
 
-Desenvolver uma aplicação de inteligência comercial para pequenas empresas, utilizando processamento de dados e inteligência artificial para transformar informações de vendas em análises e recomendações.
+# 1. Visão geral
 
-## 2. Problema que queremos resolver
+O AI Business Analyst é um projeto de desenvolvimento de uma aplicação voltada à análise de dados comerciais, inicialmente direcionada a pequenos negócios.
 
-Pequenas empresas frequentemente possuem dados comerciais, mas não contam com ferramentas ou conhecimentos suficientes para interpretá-los e tomar decisões estratégicas.
+A proposta é utilizar dados de vendas para gerar indicadores, identificar padrões, responder perguntas e apoiar a tomada de decisões empresariais.
 
-A proposta é receber dados de vendas, calcular indicadores, identificar oportunidades e permitir consultas por meio de um agente de IA.
+O projeto busca evoluir de um dashboard com dados simulados para uma aplicação integrada a um backend, banco de dados e modelos de inteligência artificial.
 
-## 3. Primeira versão desenvolvida
+A longo prazo, pretende-se desenvolver um agente de IA capaz de consultar dados comerciais por meio de ferramentas controladas, interpretar resultados e apresentar análises fundamentadas.
 
-- Dashboard de visão geral.
-- Indicadores de faturamento, vendas e ticket médio.
-- Produto mais vendido.
-- Gráfico de evolução das vendas.
-- Desempenho por categoria.
-- Tabela de vendas.
-- Pesquisa e filtros.
-- Análise inteligente demonstrativa.
-- Interface de chat para o futuro agente.
+O desenvolvimento também possui um objetivo educacional: utilizar a construção do produto como ambiente prático de aprendizagem em programação, análise de dados, arquitetura de software, inteligência artificial e engenharia de agentes.
 
-**Limitação:** todos os dados são fictícios.
+# 2. Objetivos do projeto
 
-## 4. Tecnologias identificadas
+## 2.1 Objetivo principal
 
-| Tecnologia | Responsabilidade |
+Construir uma aplicação inteligente capaz de transformar dados comerciais em informações relevantes para a tomada de decisões.
+
+## 2.2 Objetivos específicos
+
+- Desenvolver um dashboard para visualização de indicadores comerciais.
+- Organizar e manipular dados de vendas.
+- Implementar cálculos e regras de negócio.
+- Criar funções reutilizáveis para análises comerciais.
+- Desenvolver uma API para comunicação entre frontend e backend.
+- Implementar persistência de dados em banco de dados.
+- Integrar um modelo de linguagem por meio do backend.
+- Desenvolver um agente de IA com acesso controlado a ferramentas.
+- Permitir consultas em linguagem natural sobre informações comerciais.
+- Gerar análises e recomendações fundamentadas nos dados disponíveis.
+- Aplicar boas práticas de segurança, validação e organização de código.
+
+# 3. Problema que o projeto pretende resolver
+
+Pequenos negócios frequentemente possuem informações comerciais, mas nem sempre conseguem transformá-las em análises úteis.
+
+Dados como faturamento, quantidade vendida, categorias, produtos e desempenho por período podem ajudar a compreender o funcionamento de uma empresa.
+
+A proposta é reduzir a dificuldade de interpretar essas informações por meio de uma interface visual e, futuramente, de um agente de IA que permita realizar perguntas e receber respostas baseadas nos dados.
+
+Exemplos de perguntas futuras:
+
+- Qual foi meu faturamento neste mês?
+- Qual categoria teve o melhor desempenho?
+- Quais produtos venderam mais?
+- Como está o desempenho das vendas em comparação com o período anterior?
+- Qual foi o valor médio das vendas?
+- Quais categorias apresentaram queda?
+- Que informações merecem atenção na gestão do negócio?
+
+Essas funcionalidades ainda representam objetivos de desenvolvimento, não recursos integralmente implementados.
+
+# 4. Estado atual do produto
+
+O projeto possui um protótipo frontend desenvolvido com React e TypeScript.
+
+A aplicação apresenta uma estrutura de dashboard e utiliza dados simulados para demonstrar indicadores e visualizações comerciais.
+
+## 4.1 Tecnologias identificadas
+
+| Tecnologia | Utilização |
 |---|---|
-| React 19 | Construção da interface |
-| TypeScript 5.9 | Tipagem e organização do código |
+| React 19 | Interface da aplicação |
+| TypeScript 5.9 | Tipagem e lógica frontend |
 | Vite 7.3 | Ambiente de desenvolvimento e compilação |
 | Node.js 24 | Ambiente de execução |
-| pnpm | Gerenciamento de dependências |
+| pnpm | Gerenciamento de pacotes |
+| Recharts | Visualização gráfica |
 | Wouter | Rotas |
-| Recharts | Gráficos |
-| Tailwind CSS 4 | Estilização |
-| TanStack Query | Biblioteca disponível, ainda sem consultas no dashboard |
-| Radix UI | Componentes de interface reutilizáveis |
-| TSX | Execução direta de arquivos TypeScript durante os estudos |
+| Tailwind CSS 4 e CSS próprio | Estilização |
+| TanStack Query | Infraestrutura disponível para consultas remotas futuras |
+| Radix UI | Componentes de interface disponíveis |
 
-## 5. Estrutura principal dos arquivos
+## 4.2 Estrutura atual do projeto
 
-- `src/main.tsx`: inicialização da aplicação.
-- `src/App.tsx`: estrutura principal e rotas.
-- `src/components/BusinessDashboard.tsx`: dashboard e lógica da interface.
-- `src/data/mockBusinessData.ts`: dados fictícios.
-- `src/types/business.ts`: estrutura e tipos dos dados.
-- `src/index.css`: identidade visual e responsividade.
-- `src/estudos/aula3.ts`: arquivo utilizado nos exercícios práticos de manipulação de dados.
-- `package.json`: dependências e comandos.
+```text
+artifacts/ai-business-analyst/
+├── README.md
+├── package.json
+├── vite.config.ts
+├── tsconfig.json
+└── src/
+    ├── main.tsx
+    ├── App.tsx
+    ├── index.css
+    ├── components/
+    │   └── BusinessDashboard.tsx
+    ├── data/
+    │   └── mockBusinessData.ts
+    ├── types/
+    │   └── business.ts
+    ├── estudos/
+    │   └── aula3.ts
+    ├── hooks/
+    ├── lib/
+    └── pages/
+        └── not-found.tsx
+```
 
-## 6. Arquitetura atual
+## 4.3 Principais arquivos estudados
 
-O projeto é uma aplicação frontend baseada em React e TypeScript.
+**mockBusinessData.ts**
 
-Os dados são importados diretamente de um arquivo local.
+Contém os registros simulados de vendas utilizados na aplicação.
 
-Não existem atualmente:
-- Backend próprio conectado.
-- Banco de dados conectado.
-- API de vendas.
-- Integração com modelos de IA.
-- Agente inteligente funcional.
+**business.ts**
 
-## 7. Conceitos estudados
+Define a estrutura dos dados de venda por meio de tipos TypeScript.
 
-**Frontend:** camada visual e interativa da aplicação.
+**BusinessDashboard.tsx**
 
-**Backend:** processamento, regras de negócio e comunicação entre componentes.
+Concentra a interface principal do dashboard, incluindo indicadores, gráficos, tabela e interações.
 
-**React:** biblioteca para construção de interfaces por componentes.
+**aula3.ts**
 
-**TypeScript:** linguagem que adiciona tipagem ao JavaScript.
+Arquivo utilizado para exercícios práticos de TypeScript e manipulação dos dados comerciais.
 
-**Vite:** ferramenta de desenvolvimento e compilação.
+## 4.4 Estrutura dos dados
 
-**API:** interface de comunicação entre aplicações.
+O tipo `Sale` define as informações de uma venda:
 
-**LLM:** modelo de linguagem que interpreta e gera respostas.
+```ts
+export type Sale = {
+  id: string;
+  date: string;
+  customer: string;
+  product: string;
+  category: string;
+  quantity: number;
+  value: number;
+  status: SaleStatus;
+  paymentMethod: string;
+};
+```
 
-**Agente de IA:** sistema que utiliza um modelo, contexto e ferramentas para executar tarefas orientadas a objetivos.
+Os dados simulados incluem informações como produto, categoria, quantidade e valor da venda.
 
-### 7.1 Fundamentos de dados e TypeScript
+O conjunto utilizado nos exercícios possui dez registros, com faturamento total de R$ 6.470.
 
-Foram estudados os seguintes conceitos:
+Resultados conhecidos por categoria:
 
-- Variáveis e tipos primitivos.
-- Strings e números.
-- Objetos e arrays.
-- Estrutura dos registros de vendas.
-- Tipos personalizados do TypeScript.
-- Diferença entre identificadores, categorias e valores.
-- Propriedades `value` e `quantity` dos registros de vendas.
+| Categoria | Quantidade de vendas | Faturamento |
+|---|---:|---:|
+| Alimentos | 4 | R$ 2.755 |
+| Casa e decoração | 3 | R$ 1.955 |
+| Tecnologia | 3 | R$ 1.760 |
 
-### 7.2 Manipulação de dados
+Esses valores correspondem ao conjunto de dados simulado utilizado nos estudos.
 
-Foram realizados exercícios práticos com métodos de arrays:
+# 5. Arquitetura futura planejada
 
-**`.filter()`:** utilizado para selecionar registros que atendem a uma condição.
+A arquitetura pretendida será desenvolvida de forma incremental.
 
-Exemplo: selecionar somente as vendas da categoria Tecnologia.
+## 5.1 Frontend
 
-**`.reduce()`:** utilizado para percorrer os registros e acumular um resultado.
+**Tecnologias previstas:** React e TypeScript.
 
-Exemplo: somar os valores financeiros das vendas.
+Responsabilidades:
 
-**Combinação de `.filter()` e `.reduce()`:** permite primeiro selecionar registros e depois calcular indicadores somente sobre os dados selecionados.
+- Exibir o dashboard.
+- Apresentar indicadores e gráficos.
+- Permitir filtros e consultas.
+- Disponibilizar uma interface de conversa com o agente.
+- Apresentar os resultados das análises.
 
-### 7.3 Importação e execução de módulos
+## 5.2 Backend
 
-Foi praticada a importação de dados de um arquivo para outro utilizando `import`.
+**Tecnologia prevista:** Python.
 
-Também foi configurada a ferramenta TSX para executar arquivos TypeScript de estudo diretamente pelo terminal do Replit.
+Responsabilidades:
 
-Foi identificado que o alias `@` utilizado pelo projeto pode não ser reconhecido automaticamente pelo executor TSX. Nos exercícios, foi utilizado o caminho relativo entre os arquivos.
+- Processar requisições.
+- Aplicar regras de negócio.
+- Realizar cálculos comerciais.
+- Validar entradas.
+- Controlar comunicação com banco de dados.
+- Integrar o modelo de IA.
+- Disponibilizar ferramentas autorizadas ao agente.
 
-## 8. Problemas técnicos identificados
+## 5.3 Banco de dados
 
-1. O gráfico semanal utiliza valores separados dos registros de vendas.
-2. Algumas análises são textos fixos, não calculados dinamicamente.
-3. O cálculo do ticket médio não trata adequadamente uma lista vazia.
-4. O componente principal concentra muitas responsabilidades.
-5. Não existem testes automatizados específicos para os cálculos comerciais.
-6. O período apresentado no cabeçalho é estático.
+**Tecnologia prevista:** Supabase.
 
-## 9. Decisões arquiteturais futuras
+Responsabilidades:
 
-- Separar a lógica de negócios da interface.
-- Criar uma API para processamento dos dados.
-- Utilizar Python para cálculos e processamento.
-- Integrar Supabase para armazenamento.
-- Integrar uma API de LLM pelo backend.
-- Desenvolver um agente com ferramentas e permissões controladas.
-- Implementar autenticação e proteção de dados.
-- Criar testes automatizados.
+- Armazenar vendas.
+- Organizar informações de produtos e categorias.
+- Persistir informações comerciais.
+- Permitir consultas estruturadas.
+- Implementar controle de acesso.
 
-## 10. Critérios de conclusão
+## 5.4 Inteligência artificial
 
-### Etapa 02 — Análise técnica da aplicação
+Será utilizada uma API de modelo de linguagem, acessada pelo backend.
 
-- [x] Protótipo visual desenvolvido.
-- [x] Tecnologias identificadas.
-- [x] Estrutura principal dos arquivos identificada.
-- [x] Arquitetura atual compreendida em nível geral.
-- [x] Limitações técnicas identificadas.
+A integração deverá permitir:
 
-### Etapa 03 — Fundamentos de dados e TypeScript
+- Interpretar perguntas em linguagem natural.
+- Identificar quais informações precisam ser consultadas.
+- Utilizar ferramentas específicas.
+- Interpretar resultados retornados pelas ferramentas.
+- Formular respostas com base nos dados disponíveis.
 
-- [x] Estudar os tipos de dados.
-- [x] Identificar objetos e arrays.
-- [x] Compreender a estrutura de uma venda.
-- [x] Compreender os tipos definidos em `src/types/business.ts`.
-- [x] Identificar como os registros fictícios alimentam os indicadores, em nível inicial.
-- [x] Praticar o método `.filter()`.
-- [x] Praticar o método `.reduce()`.
-- [x] Combinar filtragem e acumulação em um cálculo.
-- [x] Executar exercícios TypeScript pelo terminal utilizando TSX.
-- [ ] Aprofundar o processamento dos dados.
-- [ ] Implementar novos cálculos comerciais.
-- [ ] Aplicar os cálculos diretamente no dashboard.
-- [ ] Criar testes automatizados para os cálculos.
+## 5.5 Agente de IA
 
-**Observação:** os exercícios de cálculo foram realizados com os registros fictícios do projeto. Isso não representa ainda a integração com dados reais de uma empresa.
+O agente será desenvolvido com acesso controlado às ferramentas do sistema.
 
-## 11. Próximas etapas
+Exemplos de ferramentas futuras:
 
-**Continuação da Etapa 03 — Manipulação e processamento de dados.**
+- Consultar faturamento.
+- Consultar vendas por categoria.
+- Identificar produtos mais vendidos.
+- Calcular ticket médio.
+- Comparar períodos.
+- Identificar variações nos indicadores.
 
-Estudar e praticar:
+O modelo de linguagem não deverá inventar informações comerciais. As respostas quantitativas deverão ser fundamentadas nos resultados das consultas e cálculos realizados pelo sistema.
 
-1. Combinação de `.filter()` e `.reduce()`.
-2. Diferença entre faturamento e quantidade de produtos vendidos.
-3. Cálculo de indicadores comerciais.
-4. Organização e reutilização de funções.
-5. Tratamento de dados ausentes e listas vazias.
-6. Aplicação dos cálculos na lógica do dashboard.
+# 6. Histórico de aprendizagem e desenvolvimento
 
-**Arquivos de estudo:**
-- `src/types/business.ts`
-- `src/data/mockBusinessData.ts`
-- `src/estudos/aula3.ts`
+Esta seção registra os conhecimentos estudados durante a construção do projeto.
 
-**Regra do projeto:** compreender antes de implementar. Não modificar arquivos sem entender a finalidade da alteração. Registrar o que foi estudado, praticado e efetivamente implementado.
+## 6.1 Fundamentos de programação e TypeScript
+
+Conteúdos estudados:
+
+- Variáveis e constantes.
+- Tipos `string` e `number`.
+- Arrays.
+- Objetos.
+- Tipos personalizados.
+- Tipagem de parâmetros.
+- Funções.
+- Parâmetros e argumentos.
+- Retorno de funções.
+- Conversão de tipos.
+- Validação de entradas.
+- Union types.
+
+## 6.2 Funções
+
+Foi estudada a criação de funções reutilizáveis.
+
+Exemplo:
+
+```ts
+function somar(a: number, b: number) {
+  return a + b;
+}
+
+const resultado = somar(10, 20);
+
+console.log(resultado);
+```
+
+Conceitos trabalhados:
+
+- Declaração de uma função.
+- Chamada de uma função.
+- Recebimento de parâmetros.
+- Retorno de resultados.
+- Diferença entre `return` e `console.log()`.
+- Reutilização de funções com diferentes valores.
+
+## 6.3 Conversão e validação de dados
+
+Foi estudada a conversão de valores textuais para números utilizando `Number()`.
+
+Também foram praticados:
+
+- `typeof`.
+- `Number.isNaN()`.
+- Condições com `if`.
+- Operadores de comparação.
+- Validação de valores positivos.
+
+Exercício desenvolvido:
+
+```ts
+function validarFaturamento(valor: string | number) {
+  const valorNumerico = Number(valor);
+
+  if (Number.isNaN(valorNumerico) || valorNumerico <= 0) {
+    return "Faturamento inválido";
+  }
+
+  return valorNumerico;
+}
+```
+
+O exercício demonstrou como tratar diferentes formatos de entrada e impedir que valores inválidos sejam aceitos pela regra de negócio.
+
+## 6.4 Manipulação de arrays
+
+Foram estudados três métodos fundamentais:
+
+**filter()**
+
+Seleciona elementos que atendem a uma condição.
+
+```ts
+const vendasTecnologia = sales.filter(
+  venda => venda.category === "Tecnologia"
+);
+```
+
+**map()**
+
+Transforma elementos ou extrai informações de um array.
+
+```ts
+const nomesProdutos = sales.map(
+  venda => venda.product
+);
+```
+
+**reduce()**
+
+Acumula valores e pode produzir um único resultado.
+
+```ts
+const faturamento = sales.reduce(
+  (total, venda) => total + venda.value,
+  0
+);
+```
+
+## 6.5 Exercícios práticos com dados comerciais
+
+Os métodos foram aplicados diretamente aos dados de `mockBusinessData.ts`.
+
+Exercício: selecionar somente vendas de Alimentos.
+
+```ts
+const vendasAlimentos = sales.filter(
+  venda => venda.category === "Alimentos"
+);
+```
+
+Exercício: extrair quantidades vendidas.
+
+```ts
+const produtosAlimentos = vendasAlimentos.map(
+  venda => venda.quantity
+);
+```
+
+Resultado:
+
+```text
+[3, 2, 2, 3]
+```
+
+Exercício: somar as quantidades.
+
+```ts
+const totalUnidadesAlimentos = vendasAlimentos
+  .map(venda => venda.quantity)
+  .reduce((total, venda) => total + venda, 0);
+```
+
+Resultado:
+
+```text
+10
+```
+
+Também foi estudada a simplificação da operação:
+
+```ts
+const totalUnidadesAlimentos = vendasAlimentos.reduce(
+  (total, venda) => total + venda.quantity,
+  0
+);
+```
+
+Essa versão acessa diretamente a propriedade `quantity`, sem a necessidade de utilizar `map()`.
+
+## 6.6 Execução dos exercícios
+
+Foi configurado o uso de `tsx` para executar arquivos TypeScript diretamente no ambiente de desenvolvimento.
+
+Comando utilizado:
+
+```bash
+pnpm exec tsx artifacts/ai-business-analyst/src/estudos/aula3.ts
+```
+
+Também foi identificado que o alias `@/` utilizado pelo Vite não estava sendo resolvido pelo `tsx` nesse contexto de execução. Nos exercícios, foi adotado o caminho relativo de importação.
+
+# 7. Metodologia de desenvolvimento
+
+O projeto será desenvolvido por etapas.
+
+A prioridade é compreender os fundamentos antes de implementar soluções mais complexas.
+
+A metodologia adotada inclui:
+
+1. Estudar um conceito por vez.
+2. Aplicar o conceito em pequenos exercícios.
+3. Executar o código no Replit.
+4. Analisar os resultados.
+5. Relacionar o exercício com uma necessidade real do produto.
+6. Documentar os conhecimentos adquiridos.
+7. Evoluir a implementação gradualmente.
+
+A inteligência artificial poderá auxiliar no desenvolvimento, mas o objetivo é compreender o código, as decisões técnicas e o funcionamento das ferramentas, evitando depender exclusivamente de código gerado automaticamente.
+
+# 8. Problemas técnicos e melhorias identificadas
+
+Durante a análise técnica do protótipo foram identificados pontos que deverão ser tratados conforme o projeto evoluir.
+
+- O gráfico semanal utiliza dados mantidos separadamente dos registros de vendas.
+- Alguns textos de análise estão fixos no código e não são recalculados.
+- O filtro de período não atualiza efetivamente todos os indicadores.
+- Existem situações de dados vazios que precisam de tratamento.
+- O componente principal concentra muitas responsabilidades.
+- A estrutura de tipos ainda pode ser aprimorada.
+- Não existem testes automatizados das regras de negócio.
+- A aplicação ainda utiliza dados simulados.
+
+Esses pontos foram registrados como oportunidades de melhoria, não como funcionalidades já corrigidas.
+
+# 9. Segurança e boas práticas futuras
+
+Quando houver integração com dados reais e serviços de IA, deverão ser adotadas medidas como:
+
+- Manter chaves de API e credenciais exclusivamente no backend.
+- Validar dados recebidos.
+- Implementar autenticação e autorização.
+- Controlar o acesso do agente às ferramentas.
+- Evitar exposição desnecessária de dados pessoais e financeiros.
+- Registrar erros de forma segura.
+- Controlar custos e limites de utilização dos modelos.
+- Validar os resultados antes de apresentá-los.
+- Considerar privacidade, retenção e proteção de dados.
+
+# 10. Roadmap de desenvolvimento
+
+## Fase 1 — Fundamentos e domínio dos dados
+
+**Status: em andamento.**
+
+- [x] Compreender a estrutura dos dados de vendas.
+- [x] Estudar tipos básicos do TypeScript.
+- [x] Estudar funções e parâmetros.
+- [x] Praticar `return`.
+- [x] Estudar conversão de tipos.
+- [x] Praticar validações.
+- [x] Estudar `filter()`.
+- [x] Estudar `map()`.
+- [x] Estudar `reduce()`.
+- [x] Combinar métodos de arrays em exercícios.
+- [ ] Consolidar funções reutilizáveis para análises comerciais.
+- [ ] Desenvolver testes para cálculos e regras de negócio.
+
+## Fase 2 — Evolução do dashboard
+
+**Status: planejada.**
+
+- [ ] Revisar a organização dos componentes.
+- [ ] Corrigir dados mantidos separadamente dos registros de vendas.
+- [ ] Implementar filtros funcionais.
+- [ ] Tornar indicadores e gráficos dinâmicos.
+- [ ] Tratar estados vazios e erros.
+- [ ] Melhorar a estrutura dos tipos.
+- [ ] Implementar testes.
+
+## Fase 3 — Backend e API
+
+**Status: planejada.**
+
+- [ ] Iniciar aprendizagem de Python.
+- [ ] Estudar APIs e comunicação HTTP.
+- [ ] Criar backend.
+- [ ] Implementar endpoints comerciais.
+- [ ] Separar regras de negócio da interface.
+- [ ] Integrar frontend e backend.
+
+## Fase 4 — Banco de dados
+
+**Status: planejada.**
+
+- [ ] Estudar modelagem de dados.
+- [ ] Aprender SQL.
+- [ ] Configurar Supabase.
+- [ ] Criar estrutura de tabelas.
+- [ ] Implementar persistência.
+- [ ] Substituir gradualmente os dados simulados por dados armazenados.
+
+## Fase 5 — Integração de IA
+
+**Status: planejada.**
+
+- [ ] Estudar APIs de modelos de linguagem.
+- [ ] Integrar um modelo por meio do backend.
+- [ ] Desenvolver instruções e contexto para análises comerciais.
+- [ ] Criar ferramentas de consulta de dados.
+- [ ] Implementar chamadas de ferramentas.
+- [ ] Validar resultados e respostas.
+
+## Fase 6 — Agente de IA
+
+**Status: planejada.**
+
+- [ ] Definir responsabilidades e limites do agente.
+- [ ] Implementar acesso controlado às ferramentas.
+- [ ] Desenvolver consultas em linguagem natural.
+- [ ] Permitir análises comerciais fundamentadas.
+- [ ] Implementar tratamento de erros.
+- [ ] Testar cenários reais de utilização.
+
+## Fase 7 — Produto e portfólio
+
+**Status: planejada.**
+
+- [ ] Melhorar a experiência do usuário.
+- [ ] Implementar autenticação.
+- [ ] Avaliar implantação e hospedagem.
+- [ ] Criar documentação de utilização.
+- [ ] Produzir demonstração do projeto.
+- [ ] Registrar arquitetura e decisões técnicas.
+- [ ] Preparar o projeto para apresentação profissional.
+
+# 11. Próxima etapa de aprendizagem
+
+O próximo foco será consolidar o uso de funções reutilizáveis com os métodos de manipulação de arrays.
+
+A intenção é desenvolver pequenas operações comerciais, como:
+
+- Calcular faturamento por categoria.
+- Somar quantidades vendidas.
+- Calcular ticket médio.
+- Identificar produtos mais vendidos.
+- Comparar resultados entre categorias.
+
+Essas operações servirão de base para a futura camada de regras de negócio do AI Business Analyst.
+
+# 12. Princípio de evolução do projeto
+
+O AI Business Analyst será desenvolvido com foco em aprendizado, compreensão técnica e evolução incremental.
+
+Cada funcionalidade deverá ser compreendida antes de ser considerada concluída.
+
+O objetivo não é apenas construir uma aplicação que funcione, mas desenvolver capacidade técnica para projetar, implementar, testar e evoluir soluções que utilizem dados, programação e inteligência artificial.
+
+**Última versão documentada:** 0.3  
+**Estado geral:** protótipo frontend existente e estudos de manipulação de dados em andamento.
